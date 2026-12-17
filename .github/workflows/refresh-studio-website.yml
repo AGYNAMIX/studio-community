@@ -1,0 +1,18 @@
+name: Refresh Invoicer website release archives
+
+on:
+  release:
+    types: [published, edited, unpublished, deleted]
+
+permissions: {}
+
+jobs:
+  dispatch:
+    if: github.repository == 'AGYNAMIX/studio-community' && !github.event.release.draft
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the website build and deployment
+        env:
+          GH_TOKEN: ${{ secrets.STUDIO_WEBSITE_ACTIONS_TOKEN }}
+        run: |
+          gh workflow run build_and_deploy.yml --repo AGYNAMIX/studio-website --ref main
